@@ -1,4 +1,4 @@
-import apiInstance from "../config/brevo.js";
+import { getApiInstance } from "../config/brevo.js";
 
 export const sendOtpEmail = async (email, otp) => {
   try {
@@ -13,7 +13,7 @@ export const sendOtpEmail = async (email, otp) => {
         name: "Campus Market",
       },
     };
-
+     const apiInstance = getApiInstance();
     const res = await apiInstance.sendTransacEmail(sendSmtpEmail);
 console.log("Brevo response:", res);
 

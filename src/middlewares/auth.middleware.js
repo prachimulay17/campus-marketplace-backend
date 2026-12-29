@@ -22,29 +22,6 @@ export const verifyJWT = async (req, res, next) => {
       });
     }
 
-    // For testing: Handle mock tokens
-    if (token === "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjUwN2YxZjc3YmNmODZjZDc5OTQzOTAxMSIsImlhdCI6MTY3MjU0NzYwMCwiZXhwIjoxNjcyNjM0MDAwfQ.test-signature") {
-      // Mock user object
-      req.user = {
-        _id: "507f1f77bcf86cd799439011",
-        name: "Test User",
-        email: "test@example.com",
-        college: "Test University",
-      };
-      return next();
-    }
-
-    if (token === "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjUwN2YxZjc3YmNmODZjZDc5OTQzOTAxMiIsImlhdCI6MTY3MjU0NzYwMCwiZXhwIjoxNjcyNjM0MDAwfQ.test-signature") {
-      // Mock user object for registered user
-      req.user = {
-        _id: "507f1f77bcf86cd799439012",
-        name: "New User",
-        email: "new@example.com",
-        college: "New University",
-      };
-      return next();
-    }
-
     // Verify the token
     const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
 

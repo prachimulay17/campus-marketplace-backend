@@ -14,6 +14,8 @@ import itemRouter from "./routes/item.route.js";
 import uploadRouter from "./routes/upload.route.js";
 import otpRoutes from "./routes/otp.route.js";
 import chatRoutes from "./routes/chat.route.js";
+import landingRouter from "./routes/landing.route.js";
+import notificationRouter from "./routes/notification.route.js";
 import { errorHandler } from "./middlewares/error.middleware.js";
 import { setupSwagger } from "./config/swagger.config.js";
 
@@ -81,6 +83,8 @@ app.use("/api/items", itemRouter);
 app.use("/api/upload", uploadRouter);
 app.use("/api/otp", otpRoutes);
 app.use("/api/chat", chatRoutes);
+app.use("/api/landing", landingRouter);
+app.use("/api/notifications", notificationRouter);
 
 
 // 404 handler for undefined routes

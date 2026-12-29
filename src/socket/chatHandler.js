@@ -1,5 +1,6 @@
 import { Conversation } from "../models/conversation.model.js";
 import { Message } from "../models/message.model.js";
+import { Notification } from "../models/notification.model.js";
 
 export default function registerChatHandlers(socket, io) {
   //
@@ -78,6 +79,18 @@ export default function registerChatHandlers(socket, io) {
       const populatedMessage = await Message.findById(message._id)
         .populate("sender", "name avatar lastSeen")
         .lean();
+
+      // Persist notification for the receiver so they see it even if offline
+      Notification.create({
+        userId: receiverId,
+        type: "message",
+        title: `New message from ${populatedMessage?.sender?.name || "someone"}`,
+        content: content.length > 100 ? content.substring(0, 100) + "…" : content,
+        payload: {
+          conversationId,
+          senderId,
+        },
+      }).catch((err) => console.error("[chatHandler] notification create failed:", err));
 
       // Broadcast to conversation room (includes sender)
       io.to(`conv_${conversationId}`).emit("receiveMessage", {
